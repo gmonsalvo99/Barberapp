@@ -95,15 +95,24 @@
           turno.firstChild.textContent.trim();
 
         tarjeta.appendChild(descripcion);
+        const idTurno = turno.firstChild.textContent.trim();
+const completados = JSON.parse(localStorage.getItem("turnosCompletados") || "{}");
         const boton = document.createElement("button");
+
 boton.textContent = "Marcar como completado";
 
 boton.onclick = function() {
+  completados[idTurno] = true;
+localStorage.setItem("turnosCompletados", JSON.stringify(completados));
   boton.textContent = "✓ Completado";
   boton.disabled = true;
   boton.style.background = "#4caf50";
 };
-
+if (completados[idTurno]) {
+  boton.textContent = "✓ Completado";
+  boton.disabled = true;
+  boton.style.background = "#4caf50";
+}
 tarjeta.appendChild(boton);
         contenedor.appendChild(tarjeta);
       });
