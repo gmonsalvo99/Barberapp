@@ -73,6 +73,8 @@
 
     function mostrarTurnos() {
       const contador = document.getElementById("total-turnos");
+      let pendientes = 0;
+let completadosCantidad = 0;
       const htmlGuardado =
         localStorage.getItem("turnosBarberApp") || "";
 
@@ -86,7 +88,16 @@
         if (!turno.textContent.includes(fecha.value)) return;
 
         cantidad++;
+const idReserva = turno.firstChild.textContent.trim();
+const estadosGuardados = JSON.parse(
+  localStorage.getItem("turnosCompletados") || "{}"
+);
 
+if (estadosGuardados[idReserva]) {
+  completadosCantidad++;
+} else {
+  pendientes++;
+}
         const tarjeta = document.createElement("div");
         tarjeta.className = "tarjeta";
 
@@ -116,7 +127,10 @@ if (completados[idTurno]) {
 tarjeta.appendChild(boton);
         contenedor.appendChild(tarjeta);
       });
-      contador.textContent = "Turnos del día: " + cantidad;
+      contador.textContent =
+  "Total: " + cantidad +
+  " | Pendientes: " + pendientes +
+  " | Completados: " + completadosCantidad;
 
       if (cantidad === 0) {
         const mensaje = document.createElement("p");
