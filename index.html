@@ -105,6 +105,10 @@
 <section id="lista-turnos" style="padding:30px 20px; background:#101010; text-align:center;">
   <h2 style="color:#d4af37;">Turnos de prueba</h2>
   <p>Acá aparecerán las reservas que confirmes.</p>
+  <p>
+  <label for="calendario">Ver turnos del día:</label>
+  <input type="date" id="calendario">
+</p>
   <ul id="reservas" style="list-style:none; padding:0;"></ul>
 </section>
 
@@ -150,6 +154,19 @@ turno.appendChild(cancelar);
     localStorage.setItem("turnosBarberApp", lista.innerHTML);
     alert("¡Turno de prueba agregado a la lista!");
   };
+  const calendario = document.getElementById("calendario");
+
+calendario.addEventListener("change", function() {
+  const fechaElegida = calendario.value;
+
+  Array.from(lista.children).forEach(function(turno) {
+    if (!fechaElegida || turno.textContent.includes(fechaElegida)) {
+      turno.style.display = "";
+    } else {
+      turno.style.display = "none";
+    }
+  });
+});
 </script>
 </body>
 </html>
