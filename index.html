@@ -80,5 +80,33 @@
     </button>
   </form>
 </section>
+
+<section id="lista-turnos" style="padding:30px 20px; background:#101010; text-align:center;">
+  <h2 style="color:#d4af37;">Turnos de prueba</h2>
+  <p>Acá aparecerán las reservas que confirmes.</p>
+  <ul id="reservas" style="list-style:none; padding:0;"></ul>
+</section>
+
+<script>
+  const formulario = document.querySelector("form");
+  const lista = document.getElementById("reservas");
+
+  formulario.onsubmit = function(event) {
+    event.preventDefault();
+
+    const servicio = document.getElementById("servicio").value;
+    const fecha = document.getElementById("fecha").value;
+    const hora = document.getElementById("hora").value;
+
+    if (!servicio || !fecha || !hora) return;
+
+    const turno = document.createElement("li");
+    turno.textContent = servicio + " | " + fecha + " | " + hora;
+    turno.style.cssText = "padding:12px; margin:10px auto; background:#252525; border:1px solid #d4af37; border-radius:10px; max-width:400px;";
+
+    lista.appendChild(turno);
+    alert("¡Turno de prueba agregado a la lista!");
+  };
+</script>
 </body>
 </html>
