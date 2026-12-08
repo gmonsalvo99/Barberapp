@@ -115,6 +115,30 @@
 <script>
   const formulario = document.querySelector("form");
   const lista = document.getElementById("reservas");
+  const selectorFecha = document.getElementById("fecha");
+const selectorHora = document.getElementById("hora");
+
+function actualizarHorarios() {
+  const fechaSeleccionada = selectorFecha.value;
+
+  Array.from(selectorHora.options).forEach(function(opcion) {
+    if (!opcion.value) return;
+
+    const ocupado = Array.from(lista.children).some(function(turno) {
+      return turno.textContent.includes(
+        fechaSeleccionada + " | " + opcion.value
+      );
+    });
+
+    opcion.disabled = Boolean(fechaSeleccionada && ocupado);
+  });
+
+  if (selectorHora.selectedOptions[0]?.disabled) {
+    selectorHora.value = "";
+  }
+}
+
+selectorFecha.addEventListener("change", actualizarHorarios);
 lista.innerHTML = localStorage.getItem("turnosBarberApp") || "";
   formulario.onsubmit = function(event) {
     event.preventDefault();
@@ -145,12 +169,14 @@ cancelar.style.cssText = "margin-left:15px; padding:8px; background:#d4af37; bor
 cancelar.onclick = function() {
   if (confirm("¿Querés cancelar este turno?")) {
     turno.remove();
+    actualizarHorarios();
     localStorage.setItem("turnosBarberApp", lista.innerHTML);
   }
 };
 
 turno.appendChild(cancelar);
     lista.appendChild(turno);
+    actualizarHorarios();
     localStorage.setItem("turnosBarberApp", lista.innerHTML);
     alert("¡Turno de prueba agregado a la lista!");
   };
