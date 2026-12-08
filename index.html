@@ -48,6 +48,10 @@
 
   <form onsubmit="event.preventDefault(); alert('¡Turno de prueba confirmado!');">
     <p>
+  <label for="nombre">Nombre del cliente:</label>
+  <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
+</p>
+    <p>
       <label for="servicio">Servicio:</label>
       <select id="servicio" required>
         <option value="">Elegí un servicio</option>
@@ -110,7 +114,7 @@
 lista.innerHTML = localStorage.getItem("turnosBarberApp") || "";
   formulario.onsubmit = function(event) {
     event.preventDefault();
-
+const nombre = document.getElementById("nombre").value;
     const servicio = document.getElementById("servicio").value;
     const fecha = document.getElementById("fecha").value;
     const hora = document.getElementById("hora").value;
@@ -127,7 +131,7 @@ if (horarioOcupado) {
   return;
 }
     const turno = document.createElement("li");
-    turno.textContent = servicio + " | " + fecha + " | " + hora;
+    turno.textContent = nombre + " | " + servicio + " | " + fecha + " | " + hora;
     turno.style.cssText = "padding:12px; margin:10px auto; background:#252525; border:1px solid #d4af37; border-radius:10px; max-width:400px;";
 const cancelar = document.createElement("button");
 cancelar.textContent = "Cancelar turno";
