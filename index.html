@@ -116,7 +116,16 @@ lista.innerHTML = localStorage.getItem("turnosBarberApp") || "";
     const hora = document.getElementById("hora").value;
 
     if (!servicio || !fecha || !hora) return;
+const turnosGuardados = Array.from(lista.children);
 
+const horarioOcupado = turnosGuardados.some(function(turno) {
+  return turno.textContent.includes(fecha + " | " + hora);
+});
+
+if (horarioOcupado) {
+  alert("Este horario ya está reservado. Elegí otro.");
+  return;
+}
     const turno = document.createElement("li");
     turno.textContent = servicio + " | " + fecha + " | " + hora;
     turno.style.cssText = "padding:12px; margin:10px auto; background:#252525; border:1px solid #d4af37; border-radius:10px; max-width:400px;";
