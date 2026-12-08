@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del Barbero | BarberApp</title>
+  <style>
+    body {
+      margin: 0;
+      background: #101010;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      background: #191919;
+      padding: 25px;
+      text-align: center;
+      border-bottom: 2px solid #d4af37;
+    }
+    h1, h2 { color: #d4af37; }
+    main {
+      max-width: 750px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+    .tarjeta {
+      background: #252525;
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+    input, button {
+      padding: 12px;
+      border-radius: 8px;
+      border: 0;
+      font-size: 16px;
+    }
+    button {
+      background: #d4af37;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    a { color: #d4af37; }
+    .vacio { color: #bbb; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BarberApp</h1>
+    <p>Panel del Barbero - Demostración</p>
+    <a href="index.html">Ir a reservas</a>
+  </header>
+
+  <main>
+    <h2>Mis turnos</h2>
+    <p>Seleccioná una fecha para ver las reservas.</p>
+
+    <label for="fecha">Fecha:</label>
+    <input type="date" id="fecha">
+
+    <div id="turnos"></div>
+  </main>
+
+  <script>
+    const fecha = document.getElementById("fecha");
+    const contenedor = document.getElementById("turnos");
+
+    fecha.value = new Date().toLocaleDateString("en-CA");
+
+    function mostrarTurnos() {
+      const htmlGuardado =
+        localStorage.getItem("turnosBarberApp") || "";
+
+      const temporal = document.createElement("ul");
+      temporal.innerHTML = htmlGuardado;
+
+      contenedor.innerHTML = "";
+      let cantidad = 0;
+
+      Array.from(temporal.children).forEach(function(turno) {
+        if (!turno.textContent.includes(fecha.value)) return;
+
+        cantidad++;
+
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjeta";
+
+        const descripcion = document.createElement("p");
+        descripcion.textContent =
+          turno.firstChild.textContent.trim();
+
+        tarjeta.appendChild(descripcion);
+        contenedor.appendChild(tarjeta);
+      });
+
+      if (cantidad === 0) {
+        const mensaje = document.createElement("p");
+        mensaje.className = "vacio";
+        mensaje.textContent =
+          "No hay turnos de prueba para esta fecha.";
+        contenedor.appendChild(mensaje);
+      }
+    }
+
+    fecha.addEventListener("change", mostrarTurnos);
+    window.addEventListener("storage", mostrarTurnos);
+    mostrarTurnos();
+  </script>
+</body>
+</html>
