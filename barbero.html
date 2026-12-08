@@ -95,6 +95,16 @@
           turno.firstChild.textContent.trim();
 
         tarjeta.appendChild(descripcion);
+        const boton = document.createElement("button");
+boton.textContent = "Marcar como completado";
+
+boton.onclick = function() {
+  boton.textContent = "✓ Completado";
+  boton.disabled = true;
+  boton.style.background = "#4caf50";
+};
+
+tarjeta.appendChild(boton);
         contenedor.appendChild(tarjeta);
       });
       contador.textContent = "Turnos del día: " + cantidad;
