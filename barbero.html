@@ -54,6 +54,9 @@
 
   <main>
     <h2>Mis turnos</h2>
+    <p id="total-turnos" style="color:#d4af37; font-size:20px; font-weight:bold;">
+  Turnos del día: 0
+</p>
     <p>Seleccioná una fecha para ver las reservas.</p>
 
     <label for="fecha">Fecha:</label>
@@ -69,6 +72,7 @@
     fecha.value = new Date().toLocaleDateString("en-CA");
 
     function mostrarTurnos() {
+      const contador = document.getElementById("total-turnos");
       const htmlGuardado =
         localStorage.getItem("turnosBarberApp") || "";
 
@@ -93,6 +97,7 @@
         tarjeta.appendChild(descripcion);
         contenedor.appendChild(tarjeta);
       });
+      contador.textContent = "Turnos del día: " + cantidad;
 
       if (cantidad === 0) {
         const mensaje = document.createElement("p");
