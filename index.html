@@ -90,7 +90,7 @@
 <script>
   const formulario = document.querySelector("form");
   const lista = document.getElementById("reservas");
-
+lista.innerHTML = localStorage.getItem("turnosBarberApp") || "";
   formulario.onsubmit = function(event) {
     event.preventDefault();
 
@@ -105,6 +105,7 @@
     turno.style.cssText = "padding:12px; margin:10px auto; background:#252525; border:1px solid #d4af37; border-radius:10px; max-width:400px;";
 
     lista.appendChild(turno);
+    localStorage.setItem("turnosBarberApp", lista.innerHTML);
     alert("¡Turno de prueba agregado a la lista!");
   };
 </script>
