@@ -42,5 +42,43 @@
     <p>Gestioná los turnos de tu barbería fácilmente.</p>
     <a class="boton" href="#turnos">Reservar turno</a>
   </main>
+  <section id="turnos" style="padding:30px 20px; background:#191919;">
+  <h2 style="color:#d4af37;">Reservar un turno</h2>
+  <p>Elegí tu servicio, fecha y horario.</p>
+
+  <form onsubmit="event.preventDefault(); alert('¡Turno de prueba confirmado!');">
+    <p>
+      <label for="servicio">Servicio:</label>
+      <select id="servicio" required>
+        <option value="">Elegí un servicio</option>
+        <option>Corte de pelo</option>
+        <option>Arreglo de barba</option>
+        <option>Corte y barba</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="fecha">Fecha:</label>
+      <input id="fecha" type="date" required>
+    </p>
+
+    <p>
+      <label for="hora">Horario:</label>
+      <select id="hora" required>
+        <option value="">Elegí un horario</option>
+        <option>10:00</option>
+        <option>11:00</option>
+        <option>12:00</option>
+        <option>15:00</option>
+        <option>16:00</option>
+        <option>17:00</option>
+      </select>
+    </p>
+
+    <button type="submit" style="background:#d4af37; padding:15px; border:0; border-radius:10px; font-weight:bold; cursor:pointer;">
+      Confirmar turno de prueba
+    </button>
+  </form>
+</section>
 </body>
 </html>
