@@ -53,7 +53,33 @@
   </header>
 
   <main>
-    <h2>Mis turnos</h2>
+    <section id="acceso-barbero">
+  <h3>Acceso del barbero</h3>
+
+  <input
+    type="email"
+    id="email-barbero"
+    placeholder="Correo electrónico"
+  >
+
+  <input
+    type="password"
+    id="password-barbero"
+    placeholder="Contraseña"
+  >
+
+  <button id="btn-ingresar" type="button">
+    Iniciar sesión
+  </button>
+
+  <button id="btn-salir" type="button" hidden>
+    Cerrar sesión
+  </button>
+
+  <p id="estado-firebase">
+    Iniciá sesión para consultar Firebase.
+  </p>
+</section><h2>Mis turnos</h2>
     <p id="total-turnos" style="color:#d4af37; font-size:20px; font-weight:bold;">
   Turnos del día: 0
 </p>
@@ -180,7 +206,12 @@ tarjeta.appendChild(botonWhatsApp);
   <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-  import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     
     const firebaseConfig = {
     apiKey: "AIzaSyBJqN5MCYxMg-eJpuIF0uc8X3c4aBIHlJY",
@@ -228,6 +259,43 @@ const auth = getAuth(app);
     );
   });
 }
+    const botonIngresar = document.getElementById("btn-ingresar");
+const botonSalir = document.getElementById("btn-salir");
+const estadoFirebase = document.getElementById("estado-firebase");
+
+botonIngresar.addEventListener("click", async function() {
+  const email = document.getElementById("email-barbero").value.trim();
+  const password = document.getElementById("password-barbero").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    document.getElementById("password-barbero").value = "";
+  } catch (error) {
+    estadoFirebase.textContent = "No se pudo iniciar sesión. Revisá tus datos.";
+    console.error("Error al ingresar:", error.code);
+  }
+});
+
+botonSalir.addEventListener("click", async function() {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    estadoFirebase.textContent = "No se pudo cerrar sesión.";
+    console.error("Error al salir:", error.code);
+  }
+});
+
+onAuthStateChanged(auth, function(usuario) {
+  botonIngresar.hidden = !!usuario;
+  botonSalir.hidden = !usuario;
+
+  if (usuario) {
+    estadoFirebase.textContent = "Sesión iniciada.";
+    cargarTurnosFirebase();
+  } else {
+    estadoFirebase.textContent = "Iniciá sesión para consultar Firebase.";
+  }
+});
 </script>
 </body>
 </html>
