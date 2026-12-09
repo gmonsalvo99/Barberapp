@@ -178,6 +178,18 @@ tarjeta.appendChild(botonWhatsApp);
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
   import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
   import { getAuth } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    
+    const firebaseConfig = {
+    apiKey: "AIzaSyBJqN5MCYxMg-eJpuIF0uc8X3c4aBIHlJY",
+    authDomain: "barberapp-pruebas.firebaseapp.com",
+    projectId: "barberapp-pruebas",
+    storageBucket: "barberapp-pruebas.firebasestorage.app",
+    messagingSenderId: "240882806129",
+    appId: "1:240882806129:web:29758e767b4ce805761ad0"
+  };
+    const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
 </script>
 </body>
 </html>
