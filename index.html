@@ -52,6 +52,11 @@
   <input type="text" id="nombre" placeholder="Ej: Juan Pérez" required>
 </p>
     <p>
+  <label for="whatsapp">Número de WhatsApp:</label>
+  <input type="tel" id="whatsapp"
+         placeholder="Ej: 1123456789" required>
+</p>
+    <p>
       <label for="servicio">Servicio:</label>
       <select id="servicio" required>
         <option value="">Elegí un servicio</option>
@@ -143,6 +148,7 @@ lista.innerHTML = localStorage.getItem("turnosBarberApp") || "";
   formulario.onsubmit = function(event) {
     event.preventDefault();
 const nombre = document.getElementById("nombre").value;
+    const whatsapp = document.getElementById("whatsapp").value.trim();
     const servicio = document.getElementById("servicio").value;
     const fecha = document.getElementById("fecha").value;
     const hora = document.getElementById("hora").value;
@@ -160,6 +166,7 @@ if (horarioOcupado) {
 }
     const turno = document.createElement("li");
     turno.textContent = nombre + " | " + servicio + " | " + fecha + " | " + hora;
+    turno.dataset.whatsapp = whatsapp;
     turno.style.cssText = "padding:12px; margin:10px auto; background:#252525; border:1px solid #d4af37; border-radius:10px; max-width:400px;";
 const cancelar = document.createElement("button");
 cancelar.textContent = "Cancelar turno";
@@ -178,6 +185,11 @@ turno.appendChild(cancelar);
     lista.appendChild(turno);
     actualizarHorarios();
     localStorage.setItem("turnosBarberApp", lista.innerHTML);
+    
+ 
+  
+
+
     alert("¡Turno de prueba agregado a la lista!");
   };
   const calendario = document.getElementById("calendario");
