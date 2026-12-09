@@ -63,6 +63,9 @@
     <input type="date" id="fecha">
 
     <div id="turnos"></div>
+    <h2>Turnos en Firebase (prueba privada)</h2>
+<p id="estado-firebase">Esperando consulta a Firebase.</p>
+<div id="turnos-firebase"></div>
   </main>
 
   <script>
@@ -193,12 +196,37 @@ const auth = getAuth(app);
    const turnosRef = collection(db, "barberias", "barberia-demo", "turnos");
 
     async function cargarTurnosFirebase() {
+  const estado = document.getElementById("estado-firebase");
+
+  if (!auth.currentUser) {
+    estado.textContent = "Iniciá sesión para consultar Firebase.";
+    return;
+  }
+
+  estado.textContent = "Consultando Firebase...";
+
   try {
     const resultado = await getDocs(turnosRef);
-    console.log("Turnos encontrados:", resultado.size);
+    mostrarTurnosFirebase(resultado);
+    estado.textContent = "Consulta finalizada.";
   } catch (error) {
-    console.error("No se pudieron consultar los turnos:", error);
+    estado.textContent = "No se pudo consultar Firebase. Revisar permisos.";
+    console.error("Error de Firebase:", error);
   }
+}
+    function mostrarTurnosFirebase(resultado) {
+  console.log("Turnos recibidos:", resultado.size);
+
+  resultado.forEach(function(documento) {
+    const turno = documento.data();
+
+    console.log(
+      turno.cliente,
+      turno.servicio,
+      turno.fecha,
+      turno.hora
+    );
+  });
 }
 </script>
 </body>
