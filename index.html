@@ -226,6 +226,17 @@ calendario.addEventListener("change", function() {
   // Initialize Firebase
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
+
+  async function guardarTurnoEnFirebase(nombre, servicio, fecha, hora) {
+  const turnosRef = collection(db, "barberias", "barberia-demo", "turnos");
+
+  await addDoc(turnosRef, {
+    cliente: nombre,
+    servicio: servicio,
+    fecha: fecha,
+    hora: hora
+  });
+}
 </script>
 </body>
 </html>
