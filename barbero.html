@@ -125,6 +125,30 @@ if (completados[idTurno]) {
   boton.style.background = "#4caf50";
 }
 tarjeta.appendChild(boton);
+        const botonWhatsApp = document.createElement("button");
+botonWhatsApp.textContent = "Enviar confirmación por WhatsApp";
+botonWhatsApp.style.background = "#25D366";
+botonWhatsApp.style.marginLeft = "10px";
+const numeroCliente = turno.dataset.whatsapp;
+        const mensajeWhatsApp =
+  "¡Hola! Tu turno de prueba en BarberApp está confirmado.\n\n" +
+  "💈 Datos de la reserva:\n" +
+  descripcion.textContent + "\n\n" +
+  "¡Te esperamos!";
+        botonWhatsApp.onclick = function() {
+  const numero = (numeroCliente || "").replace(/\D/g, "");
+
+  if (!numero) {
+    alert("Este turno no tiene número de WhatsApp.");
+    return;
+  }
+
+  const enlace = "https://wa.me/" + numero +
+    "?text=" + encodeURIComponent(mensajeWhatsApp);
+
+  window.open(enlace, "_blank");
+};
+tarjeta.appendChild(botonWhatsApp);
         contenedor.appendChild(tarjeta);
       });
       contador.textContent =
