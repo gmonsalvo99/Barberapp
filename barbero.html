@@ -90,7 +90,7 @@
 
     <div id="turnos"></div>
     <h2>Turnos en Firebase (prueba privada)</h2>
-<p id="estado-firebase">Esperando consulta a Firebase.</p>
+<p>Turnos de Firebase:</p>
 <div id="turnos-firebase"></div>
   </main>
 
@@ -294,6 +294,10 @@ onAuthStateChanged(auth, function(usuario) {
     cargarTurnosFirebase();
   } else {
     estadoFirebase.textContent = "Iniciá sesión para consultar Firebase.";
+    const contenedor = document.getElementById("turnos-firebase");
+if (contenedor) {
+  contenedor.innerHTML = "";
+}
   }
 });
 </script>
