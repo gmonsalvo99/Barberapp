@@ -130,11 +130,15 @@ botonWhatsApp.textContent = "Enviar confirmación por WhatsApp";
 botonWhatsApp.style.background = "#25D366";
 botonWhatsApp.style.marginLeft = "10px";
 const numeroCliente = turno.dataset.whatsapp;
+        const nombreBarberia = "Barbería de Prueba";
+const direccionBarberia = "Dirección de prueba";
         const mensajeWhatsApp =
   "¡Hola! Tu turno de prueba en BarberApp está confirmado.\n\n" +
   "💈 Datos de la reserva:\n" +
   descripcion.textContent + "\n\n" +
-  "¡Te esperamos!";
+  "Barbería: " + nombreBarberia + "\n" +
+"Dirección: " + direccionBarberia + "\n\n" +
+"¡Te esperamos!";
         botonWhatsApp.onclick = function() {
   const numero = (numeroCliente || "").replace(/\D/g, "");
 
