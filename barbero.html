@@ -246,17 +246,25 @@ const auth = getAuth(app);
   }
 }
     function mostrarTurnosFirebase(resultado) {
-  console.log("Turnos recibidos:", resultado.size);
+  const contenedor = document.getElementById("turnos-firebase");
+  contenedor.innerHTML = "";
+
+  if (resultado.empty) {
+    contenedor.textContent = "No hay turnos en Firebase.";
+    return;
+  }
 
   resultado.forEach(function(documento) {
     const turno = documento.data();
+    const elemento = document.createElement("p");
 
-    console.log(
-      turno.cliente,
-      turno.servicio,
-      turno.fecha,
-      turno.hora
-    );
+    elemento.textContent =
+      (turno.cliente || "Sin nombre") + " | " +
+      (turno.servicio || "Sin servicio") + " | " +
+      (turno.fecha || "Sin fecha") + " | " +
+      (turno.hora || "Sin hora");
+
+    contenedor.appendChild(elemento);
   });
 }
     const botonIngresar = document.getElementById("btn-ingresar");
